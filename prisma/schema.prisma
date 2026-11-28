@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  SELLER
+  ADMIN
+}
+
+enum AdStatus {
+  ACTIVE
+  PENDING
+  SOLD
+  EXPIRED
+}
+
+enum BoostLevel {
+  STANDARD
+  HOT
+  SUPER_HOT
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  password     String
+  phone        String?
+  cnicNumber   String?
+  cnicFrontUrl String?
+  cnicBackUrl  String?
+  role         Role      @default(USER)
+  shop         Shop?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Plaza {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  area        String   @default("Saddar, Karachi")
+  floorsCount Int?
+  totalShops  Int?
+  shops       Shop[]
+  createdAt   DateTime @default(now())
+}
+
+model Shop {
+  id                 String    @id @default(cuid())
+  userId             String    @unique
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plazaId            String?
+  plaza              Plaza?    @relation(fields: [plazaId], references: [id])
+  name               String
+  slug               String    @unique
+  shopNumber         String?
+  floor              String?
+  shopAddress        String    @default("Saddar, Karachi")
+  shopPhotoUrl       String?
+  logoUrl            String?
+  videoUrl           String?
+  description        String?
+  isVerified         Boolean   @default(false)
+
+  // Seller Payment & Receiving Accounts
+  easypaisaNumber    String?
+  jazzcashNumber     String?
+  bankName           String?
+  bankAccountTitle   String?
+  bankAccountNumber  String?
+  raastId            String?
+  paymentQrUrl       String?
+
+  // Weekly Free Quota (45 Free Listings Per Week)
+  totalAdsAllowed    Int       @default(45)
+  adsUsedCount       Int       @default(0)
+  quotaResetAt       DateTime  @default(now())
+  hotCredits         Int       @default(50) // 50 Free Hot Credits
+  superHotCredits    Int       @default(25) // 25 Free Super Hot Credits
+
+  // Shop Monetization (Search Ranking #1)
+  isMonetized        Boolean   @default(false)
+  monetizationExpiry DateTime?
+
+  listings           Listing[]
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  slug      String    @unique
+  icon      String?
+  listings  Listing[]
+  createdAt DateTime  @default(now())
+}
+
+model Listing {
+  id             String     @id @default(cuid())
+  shopId         String
+  shop           Shop       @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  categoryId     String
+  category       Category   @relation(fields: [categoryId], references: [id])
+  title          String
+  slug           String     @unique
+  description    String
+  price          Float
+  images         String[]
+  status         AdStatus   @default(ACTIVE)
+
+  // Boosting
+  boostLevel     BoostLevel @default(STANDARD)
+  boostExpiresAt DateTime?
+
+  viewsCount     Int        @default(0)
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([shopId])
+  @@index([categoryId])
+  @@index([boostLevel])
+}
