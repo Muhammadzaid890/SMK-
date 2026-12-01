@@ -1084,6 +1084,7 @@ export default function SellerDashboardPage() {
 
       </main>
 
+      <SellerAICopilot />
     </div>
   );
 }
