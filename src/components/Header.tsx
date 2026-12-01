@@ -248,7 +248,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#071324] text-white shadow-xl backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full bg-[#071324] text-white shadow-xl">
       
       {/* 1. TOP ANNOUNCEMENT MICRO-BAR */}
       <div className="border-b border-white/[0.08] bg-[#040C18] px-4 py-1.5 text-[11px] text-[#94A3B8]">
@@ -698,7 +698,7 @@ export default function Header() {
 
       {/* 4. MOBILE SLIDING DRAWER MENU */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm">
+        <div className="lg:hidden fixed inset-0 z-[9999] h-[100dvh] w-screen bg-black/60 backdrop-blur-sm">
           <div className="w-4/5 max-w-sm h-full bg-[#071324] p-6 text-white space-y-6 overflow-y-auto">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <span className="text-base font-black">
