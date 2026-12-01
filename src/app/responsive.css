@@ -61,7 +61,7 @@ svg {
     font-size: 16px !important;
   }
 
-  button,
+  button:not([type='submit']),
   a[role="button"] {
     min-height: 40px;
   }

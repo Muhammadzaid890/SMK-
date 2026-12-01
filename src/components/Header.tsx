@@ -534,8 +534,17 @@ export default function Header() {
                   </button>
 
                   {/* Direct Visible Logout Button */}
-                  <button
-                    onClick={handleLogout}
+                                {user?.role === "ADMIN" && (
+                <Link
+                  href="/admin"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-2 rounded-xl bg-amber-500/15 border border-amber-400/30 px-4 py-2.5 text-sm font-bold text-amber-300 hover:bg-amber-500/25 mb-2"
+                >
+                  ??? Admin Control Suite
+                </Link>
+              )}
+              <button
+                onClick={handleLogout}
                     title="Logout"
                     className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-rose-500/15 border border-rose-500/30 px-3 py-1.5 text-[11px] font-bold text-rose-400 hover:bg-rose-600 hover:text-white transition-all active:scale-95"
                   >
@@ -586,8 +595,17 @@ export default function Header() {
                         </Link>
                       )}
 
-                      <button
-                        onClick={handleLogout}
+                                    {user?.role === "ADMIN" && (
+                <Link
+                  href="/admin"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-2 rounded-xl bg-amber-500/15 border border-amber-400/30 px-4 py-2.5 text-sm font-bold text-amber-300 hover:bg-amber-500/25 mb-2"
+                >
+                  ??? Admin Control Suite
+                </Link>
+              )}
+              <button
+                onClick={handleLogout}
                         className="w-full flex items-center gap-2 rounded-xl px-3 py-2 font-bold text-rose-600 hover:bg-rose-50 transition-colors"
                       >
                         <LogOut className="h-4 w-4" />
@@ -758,8 +776,17 @@ export default function Header() {
                       Seller Dashboard
                     </Link>
                   )}
-                  <button
-                    onClick={handleLogout}
+                                {user?.role === "ADMIN" && (
+                <Link
+                  href="/admin"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-2 rounded-xl bg-amber-500/15 border border-amber-400/30 px-4 py-2.5 text-sm font-bold text-amber-300 hover:bg-amber-500/25 mb-2"
+                >
+                  ??? Admin Control Suite
+                </Link>
+              )}
+              <button
+                onClick={handleLogout}
                     className="w-full text-center py-2.5 rounded-xl bg-rose-600 font-bold text-xs active:scale-95 transition"
                   >
                     Logout ({user.name})
