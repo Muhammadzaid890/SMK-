@@ -70,7 +70,7 @@ export default function SellerAICopilot() {
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0F2036] to-[#237BFF] px-4 py-3 text-sm font-bold text-white shadow-2xl hover:scale-105 transition"
+          className="fixed bottom-5 right-5 z-[9999] flex items-center gap-2 rounded-full bg-gradient-to-r from-[#0F2036] to-[#237BFF] px-4 py-3 text-sm font-bold text-white shadow-2xl hover:scale-105 transition"
         >
           <Sparkles className="h-4 w-4 text-[#FFD84D]" />
           AI Assistant
@@ -78,7 +78,7 @@ export default function SellerAICopilot() {
       )}
 
       {open && (
-        <div className="fixed bottom-5 right-5 z-50 w-[350px] max-w-[92vw] rounded-2xl border border-slate-200 bg-white shadow-2xl flex flex-col overflow-hidden">
+        <div className="fixed bottom-5 right-5 z-[9999] w-[350px] max-w-[92vw] rounded-2xl border border-slate-200 bg-white shadow-2xl flex flex-col overflow-hidden">
           <div className="flex items-center justify-between bg-[#0F2036] px-4 py-3 text-white">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-[#FFD84D]" />
