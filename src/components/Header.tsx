@@ -537,7 +537,7 @@ export default function Header() {
                                 {user?.role === "ADMIN" && (
                 <Link
                   href="/admin"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center gap-2 rounded-xl bg-amber-500/15 border border-amber-400/30 px-4 py-2.5 text-sm font-bold text-amber-300 hover:bg-amber-500/25 mb-2"
                 >
                   ??? Admin Control Suite
@@ -598,7 +598,7 @@ export default function Header() {
                                     {user?.role === "ADMIN" && (
                 <Link
                   href="/admin"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center gap-2 rounded-xl bg-amber-500/15 border border-amber-400/30 px-4 py-2.5 text-sm font-bold text-amber-300 hover:bg-amber-500/25 mb-2"
                 >
                   ??? Admin Control Suite
@@ -779,7 +779,7 @@ export default function Header() {
                                 {user?.role === "ADMIN" && (
                 <Link
                   href="/admin"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center gap-2 rounded-xl bg-amber-500/15 border border-amber-400/30 px-4 py-2.5 text-sm font-bold text-amber-300 hover:bg-amber-500/25 mb-2"
                 >
                   ??? Admin Control Suite
